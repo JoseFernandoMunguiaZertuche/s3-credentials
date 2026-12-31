@@ -53,6 +53,7 @@ Commands:
   put-objects              Upload multiple objects to an S3 bucket
   set-bucket-policy        Set bucket policy for a bucket
   set-cors-policy          Set CORS policy for a bucket
+  set-private-policy       Remove the bucket policy and block public access
   set-public-access-block  Configure public access settings for an S3 bucket.
   whoami                   Identify currently authenticated user
 ```
@@ -599,6 +600,25 @@ Options:
   --endpoint-url TEXT        Custom endpoint URL
   -a, --auth FILENAME        Path to JSON/INI file containing credentials
   --help                     Show this message and exit.
+```
+## s3-credentials set-private-policy --help
+
+```
+Usage: s3-credentials set-private-policy [OPTIONS] BUCKET
+
+  Remove the bucket policy and block public access
+
+  To make an existing bucket private:
+
+      s3-credentials set-private-policy my-bucket
+
+Options:
+  --access-key TEXT     AWS access key ID
+  --secret-key TEXT     AWS secret access key
+  --session-token TEXT  AWS session token
+  --endpoint-url TEXT   Custom endpoint URL
+  -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --help                Show this message and exit.
 ```
 ## s3-credentials set-public-access-block --help
 
