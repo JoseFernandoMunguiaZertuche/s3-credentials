@@ -35,6 +35,7 @@ Options:
 Commands:
   create                   Create and return new AWS credentials for...
   debug-bucket             Run a bunch of diagnostics to help debug a bucket
+  delete-bucket            Delete specified empty S3 buckets
   delete-objects           Delete one or more object from an S3 bucket
   delete-user              Delete specified users, their access keys and...
   get-bucket-policy        Get bucket policy for a bucket
@@ -117,6 +118,25 @@ Usage: s3-credentials debug-bucket [OPTIONS] BUCKET
   Run a bunch of diagnostics to help debug a bucket
 
      s3-credentials debug-bucket my-bucket
+
+Options:
+  --access-key TEXT     AWS access key ID
+  --secret-key TEXT     AWS secret access key
+  --session-token TEXT  AWS session token
+  --endpoint-url TEXT   Custom endpoint URL
+  -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --help                Show this message and exit.
+```
+## s3-credentials delete-bucket --help
+
+```
+Usage: s3-credentials delete-bucket [OPTIONS] BUCKETS...
+
+  Delete specified empty S3 buckets
+
+      s3-credentials delete-bucket my-bucket
+
+  Use delete-objects first to remove any objects in the bucket.
 
 Options:
   --access-key TEXT     AWS access key ID
