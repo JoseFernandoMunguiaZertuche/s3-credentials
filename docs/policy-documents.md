@@ -45,6 +45,7 @@ cog.out(
       "Effect": "Allow",
       "Action": [
         "s3:PutObject",
+        "s3:PutObjectAcl",
         "s3:DeleteObject"
       ],
       "Resource": [
@@ -111,7 +112,8 @@ cog.out(
     {
       "Effect": "Allow",
       "Action": [
-        "s3:PutObject"
+        "s3:PutObject",
+        "s3:PutObjectAcl"
       ],
       "Resource": [
         "arn:aws:s3:::my-s3-bucket/*"
@@ -176,6 +178,7 @@ cog.out(
       "Effect": "Allow",
       "Action": [
         "s3:PutObject",
+        "s3:PutObjectAcl",
         "s3:DeleteObject"
       ],
       "Resource": [
@@ -257,7 +260,8 @@ cog.out(
     {
       "Effect": "Allow",
       "Action": [
-        "s3:PutObject"
+        "s3:PutObject",
+        "s3:PutObjectAcl"
       ],
       "Resource": [
         "arn:aws:s3:::my-s3-bucket/my-prefix/*"
