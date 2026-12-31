@@ -107,6 +107,7 @@ Options:
   --session-token TEXT            AWS session token
   --endpoint-url TEXT             Custom endpoint URL
   -a, --auth FILENAME             Path to JSON/INI file containing credentials
+  --profile TEXT                  AWS profile to use
   --help                          Show this message and exit.
 ```
 ## s3-credentials debug-bucket --help
@@ -124,6 +125,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials delete-objects --help
@@ -150,6 +152,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials delete-user --help
@@ -167,6 +170,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials get-bucket-policy --help
@@ -186,6 +190,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials get-cors-policy --help
@@ -205,6 +210,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials get-object --help
@@ -229,6 +235,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials get-objects --help
@@ -263,6 +270,7 @@ Options:
   --session-token TEXT    AWS session token
   --endpoint-url TEXT     Custom endpoint URL
   -a, --auth FILENAME     Path to JSON/INI file containing credentials
+  --profile TEXT          AWS profile to use
   --help                  Show this message and exit.
 ```
 ## s3-credentials get-public-access-block --help
@@ -282,6 +290,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials list-bucket --help
@@ -314,6 +323,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials list-buckets --help
@@ -345,6 +355,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials list-roles --help
@@ -376,6 +387,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials list-user-policies --help
@@ -395,6 +407,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials list-users --help
@@ -419,6 +432,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials localserver --help
@@ -457,6 +471,7 @@ Options:
   --session-token TEXT     AWS session token
   --endpoint-url TEXT      Custom endpoint URL
   -a, --auth FILENAME      Path to JSON/INI file containing credentials
+  --profile TEXT           AWS profile to use
   --help                   Show this message and exit.
 ```
 ## s3-credentials policy --help
@@ -504,6 +519,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials put-objects --help
@@ -543,6 +559,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 ## s3-credentials set-bucket-policy --help
@@ -566,6 +583,7 @@ Options:
   --session-token TEXT    AWS session token
   --endpoint-url TEXT     Custom endpoint URL
   -a, --auth FILENAME     Path to JSON/INI file containing credentials
+  --profile TEXT          AWS profile to use
   --help                  Show this message and exit.
 ```
 ## s3-credentials set-cors-policy --help
@@ -598,6 +616,7 @@ Options:
   --session-token TEXT       AWS session token
   --endpoint-url TEXT        Custom endpoint URL
   -a, --auth FILENAME        Path to JSON/INI file containing credentials
+  --profile TEXT             AWS profile to use
   --help                     Show this message and exit.
 ```
 ## s3-credentials set-public-access-block --help
@@ -629,6 +648,7 @@ Options:
   --session-token TEXT            AWS session token
   --endpoint-url TEXT             Custom endpoint URL
   -a, --auth FILENAME             Path to JSON/INI file containing credentials
+  --profile TEXT                  AWS profile to use
   --help                          Show this message and exit.
 ```
 ## s3-credentials whoami --help
@@ -644,6 +664,7 @@ Options:
   --session-token TEXT  AWS session token
   --endpoint-url TEXT   Custom endpoint URL
   -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --profile TEXT        AWS profile to use
   --help                Show this message and exit.
 ```
 <!-- [[[end]]] -->
