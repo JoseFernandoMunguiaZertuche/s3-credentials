@@ -54,6 +54,7 @@ Commands:
   set-bucket-policy        Set bucket policy for a bucket
   set-cors-policy          Set CORS policy for a bucket
   set-public-access-block  Configure public access settings for an S3 bucket.
+  set-public-policy        Set a public GET policy on an existing bucket
   whoami                   Identify currently authenticated user
 ```
 ## s3-credentials create --help
@@ -630,6 +631,25 @@ Options:
   --endpoint-url TEXT             Custom endpoint URL
   -a, --auth FILENAME             Path to JSON/INI file containing credentials
   --help                          Show this message and exit.
+```
+## s3-credentials set-public-policy --help
+
+```
+Usage: s3-credentials set-public-policy [OPTIONS] BUCKET
+
+  Set a public GET policy on an existing bucket
+
+  This allows anonymous users to download objects if they know their name:
+
+      s3-credentials set-public-policy my-bucket
+
+Options:
+  --access-key TEXT     AWS access key ID
+  --secret-key TEXT     AWS secret access key
+  --session-token TEXT  AWS session token
+  --endpoint-url TEXT   Custom endpoint URL
+  -a, --auth FILENAME   Path to JSON/INI file containing credentials
+  --help                Show this message and exit.
 ```
 ## s3-credentials whoami --help
 
