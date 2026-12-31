@@ -902,8 +902,9 @@ def make_client(
         kwargs["aws_session_token"] = session_token
     if endpoint_url:
         kwargs["endpoint_url"] = endpoint_url
-    session = boto3.Session(profile_name=profile)
-    return session.client(service, **kwargs)
+    if profile:
+        return boto3.Session(profile_name=profile).client(service, **kwargs)
+    return boto3.client(service, **kwargs)
 
 
 def ensure_s3_role_exists(iam, sts):
