@@ -390,6 +390,9 @@ Usage: s3-credentials list-user-policies [OPTIONS] [USERNAMES]...
   Returns policies for all users if no usernames are provided.
 
 Options:
+  --nl                  Output newline-delimited JSON
+  --csv                 Output CSV
+  --tsv                 Output TSV
   --access-key TEXT     AWS access key ID
   --secret-key TEXT     AWS secret access key
   --session-token TEXT  AWS session token
