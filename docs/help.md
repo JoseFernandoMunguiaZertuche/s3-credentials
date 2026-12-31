@@ -84,6 +84,7 @@ Options:
   --username TEXT                 Username to create or existing user to use
   -c, --create-bucket             Create buckets if they do not already exist
   --prefix TEXT                   Restrict to keys starting with this prefix
+  --key TEXT                      Restrict access to specific object key(s)
   --public                        Make the created bucket public: anyone will be
                                   able to download files if they know their name
   --website                       Configure bucket to act as a website, using
@@ -478,6 +479,7 @@ Options:
   --prefix TEXT          Restrict to keys starting with this prefix e.g. foo/
   --statement STATEMENT  JSON statement to add to the policy
   --public-bucket        Bucket policy for allowing public access
+  --key TEXT             Restrict access to specific object key(s)
   --help                 Show this message and exit.
 ```
 ## s3-credentials put-object --help
