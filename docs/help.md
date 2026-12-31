@@ -258,6 +258,8 @@ Options:
                           bucket name
   -p, --pattern TEXT      Glob patterns for files to download, e.g. '*/*.js'
   -s, --silent            Don't show progress bar
+  --skip                  Skip files that already exist locally
+  --skip-hash             Skip files whose local MD5 hash matches the object
   --access-key TEXT       AWS access key ID
   --secret-key TEXT       AWS secret access key
   --session-token TEXT    AWS session token
@@ -538,6 +540,8 @@ Options:
   --prefix TEXT         Prefix to add to the files within the bucket
   -s, --silent          Don't show progress bar
   --dry-run             Show steps without executing them
+  --skip                Skip files that already exist in the bucket
+  --skip-hash           Skip files whose MD5 hash matches the existing object
   --access-key TEXT     AWS access key ID
   --secret-key TEXT     AWS secret access key
   --session-token TEXT  AWS session token
