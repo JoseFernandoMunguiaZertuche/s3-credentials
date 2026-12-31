@@ -86,6 +86,8 @@ Options:
   --prefix TEXT                   Restrict to keys starting with this prefix
   --public                        Make the created bucket public: anyone will be
                                   able to download files if they know their name
+  --tag TEXT                      Tag created resources with KEY=VALUE (can be
+                                  repeated)
   --website                       Configure bucket to act as a website, using
                                   index.html and error.html
   --read-only                     Only allow reading from the bucket
