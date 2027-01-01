@@ -19,6 +19,7 @@ All of the `s3-credentials` commands also accept the following options for authe
 - `--session-token`: AWS session token
 - `--endpoint-url`: Custom endpoint URL
 - `--auth`: file (or `-` for standard input) containing credentials to use
+- `--profile`: name of the AWS profile to use, from your `~/.aws/config` or `~/.aws/credentials` file
 
 The file passed to `--auth` can be either a JSON file or an INI file. JSON files should contain the following:
 
