@@ -234,6 +234,9 @@ You can pass any number of usernames here. If you don't specify a username the t
 ```bash
 s3-credentials list-user-policies
 ```
+
+Add `--nl`, `--csv` or `--tsv` to get back newline-delimited JSON, CSV or TSV with `UserName`, `PolicyName` and `PolicyDocument` for each policy.
+
 ## list-roles
 
 The `list-roles` command lists all of the roles available for the authenticated account.
