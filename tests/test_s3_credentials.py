@@ -1292,3 +1292,16 @@ def test_policy_specific_keys():
             }
         ],
     }
+
+
+@pytest.mark.parametrize("options", ([], ["--read-only"], ["--write-only"]))
+def test_create_specific_keys_restricts_user_policy(options):
+    runner = CliRunner()
+    result = runner.invoke(
+        cli,
+        ["create", "my-bucket", "--dry-run", "--key", "foo/bar.txt"] + options,
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 0, result.output
+    assert "arn:aws:s3:::my-bucket/foo/bar.txt" in result.output
+    assert "arn:aws:s3:::my-bucket/*" not in result.output

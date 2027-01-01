@@ -559,11 +559,17 @@ def create(
             user_policy = json.loads(policy.replace("$!BUCKET_NAME!$", bucket))
         else:
             if permission == "read-write":
-                user_policy = policies.read_write(bucket, prefix, extra_statements)
+                user_policy = policies.read_write(
+                    bucket, prefix, extra_statements, keys=keys
+                )
             elif permission == "read-only":
-                user_policy = policies.read_only(bucket, prefix, extra_statements)
+                user_policy = policies.read_only(
+                    bucket, prefix, extra_statements, keys=keys
+                )
             elif permission == "write-only":
-                user_policy = policies.write_only(bucket, prefix, extra_statements)
+                user_policy = policies.write_only(
+                    bucket, prefix, extra_statements, keys=keys
+                )
             else:
                 assert False, "Unknown permission: {}".format(permission)
 
