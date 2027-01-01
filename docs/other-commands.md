@@ -372,6 +372,14 @@ User: s3.read-write.simonw-test-bucket-10
 ```
 You can pass it multiple usernames to delete multiple users at a time.
 
+## delete-bucket
+
+The `delete-bucket` command deletes one or more buckets:
+```bash
+s3-credentials delete-bucket my-bucket
+```
+AWS only allows empty buckets to be deleted, so use `delete-objects` to remove the contents of the bucket first.
+
 ## put-object
 
 You can upload a file to a key in an S3 bucket using `s3-credentials put-object`:
