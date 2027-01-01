@@ -429,6 +429,11 @@ out/alverstone-mead-2.jpg => s3://my-bucket/out/alverstone-mead-2.jpg
 out/alverstone-mead-1.jpg => s3://my-bucket/out/alverstone-mead-1.jpg
 ```
 
+Use `--skip` to leave out files that already exist in the bucket, or `--skip-hash` to leave out only those where the content is the same:
+```bash
+s3-credentials put-objects my-bucket my-directory --skip-hash
+```
+
 ## delete-objects
 
 `s3-credentials delete-objects` can be used to delete one or more keys from the bucket.
@@ -478,6 +483,11 @@ You can pass one or more `--pattern` or `-p` options to download files matching 
 s3-credentials get-objects my-bucket -p "*.txt" -p "static/*.css"
 ```
 Here the `*` wildcard will match any sequence of characters, including `/`. `?` will match a single character.
+
+Use `--skip` to leave out files that already exist locally, or `--skip-hash` to leave out only those where the content is the same:
+```bash
+s3-credentials get-objects my-bucket --skip-hash
+```
 
 A progress bar will be shown by default. Use `-s` or `--silent` to hide it.
 

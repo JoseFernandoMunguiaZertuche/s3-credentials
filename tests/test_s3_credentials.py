@@ -1352,3 +1352,42 @@ def test_put_objects_skip_and_skip_hash(moto_s3):
             moto_s3.get_object(Bucket="my-bucket", Key="one.txt")["Body"].read()
             == b"changed"
         )
+
+
+@pytest.mark.parametrize("option", ("--skip", "--skip-hash"))
+def test_put_objects_dry_run_leaves_out_skipped_files(moto_s3, option):
+    runner = CliRunner()
+    with runner.isolated_filesystem():
+        for name in ("one.txt", "two.txt"):
+            pathlib.Path(name).write_text(name)
+        args = ["put-objects", "my-bucket", "one.txt"]
+        assert runner.invoke(cli, args).exit_code == 0
+        result = runner.invoke(
+            cli, args + ["two.txt", option, "--dry-run"], catch_exceptions=False
+        )
+        assert result.exit_code == 0
+        assert result.output == "two.txt => s3://my-bucket/two.txt\n"
+
+
+def test_skip_hash_with_files_uploaded_in_parts(moto_s3):
+    runner = CliRunner()
+    with runner.isolated_filesystem():
+        # boto3 uploads files of 8MB or more in parts
+        path = pathlib.Path("large.bin")
+        path.write_bytes(b"0123456789abcdef" * (9 * 1024 * 1024 // 16))
+        put = ["put-objects", "my-bucket", "large.bin", "--skip-hash"]
+        assert runner.invoke(cli, put, catch_exceptions=False).exit_code == 0
+        uploaded = moto_s3.head_object(Bucket="my-bucket", Key="large.bin")
+        assert uploaded["ETag"].endswith('-2"')
+
+        result = runner.invoke(cli, put + ["--dry-run"], catch_exceptions=False)
+        assert result.output == ""
+
+        modified = path.stat().st_mtime_ns
+        get = ["get-objects", "my-bucket", "large.bin", "--skip-hash"]
+        assert runner.invoke(cli, get, catch_exceptions=False).exit_code == 0
+        assert path.stat().st_mtime_ns == modified
+
+        path.write_bytes(b"changed")
+        assert runner.invoke(cli, get, catch_exceptions=False).exit_code == 0
+        assert path.stat().st_size == uploaded["ContentLength"]

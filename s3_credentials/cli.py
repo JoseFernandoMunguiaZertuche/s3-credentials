@@ -25,12 +25,25 @@ PUBLIC_ACCESS_BLOCK_CONFIGURATION = {
 }
 
 
-def _md5_file(path):
-    digest = hashlib.md5()
+# boto3 uploads files of this size or larger in parts of this size
+MULTIPART_SIZE = 8 * 1024 * 1024
+
+
+def _matches_etag(path, etag):
+    "Does the content of this file match the ETag of an S3 object?"
+    etag = etag.strip('"')
+    digests = []
+    whole_file = hashlib.md5()
     with open(path, "rb") as fp:
-        for chunk in iter(lambda: fp.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+        for chunk in iter(lambda: fp.read(MULTIPART_SIZE), b""):
+            whole_file.update(chunk)
+            digests.append(hashlib.md5(chunk).digest())
+    if "-" in etag:
+        # Uploaded in parts: this is the MD5 of the MD5 of each part
+        return etag == "{}-{}".format(
+            hashlib.md5(b"".join(digests)).hexdigest(), len(digests)
+        )
+    return etag == whole_file.hexdigest()
 
 
 def bucket_exists(s3, bucket):
@@ -1113,18 +1126,20 @@ def put_objects(
         final_key = key
         if prefix:
             final_key = prefix + key
-        if dry_run:
-            click.echo("{} => s3://{}/{}".format(path, bucket, final_key))
-            return
         if skip or skip_hash:
             try:
                 info = s3.head_object(Bucket=bucket, Key=final_key)
             except botocore.exceptions.ClientError:
                 info = None
             if info is not None and (
-                skip or info.get("ETag", "").strip('"') == _md5_file(path)
+                skip or _matches_etag(path, info.get("ETag", ""))
             ):
+                if callback:
+                    callback(path.stat().st_size)
                 return
+        if dry_run:
+            click.echo("{} => s3://{}/{}".format(path, bucket, final_key))
+            return
         s3.upload_file(
             Filename=str(path), Bucket=bucket, Key=final_key, Callback=callback
         )
@@ -1270,13 +1285,17 @@ def get_objects(
     def download(key, callback=None):
         target = output_dir / key
         if target.exists() and (skip or skip_hash):
-            if skip:
-                return
-            try:
-                info = s3.head_object(Bucket=bucket, Key=key)
-            except botocore.exceptions.ClientError:
-                info = None
-            if info is not None and info.get("ETag", "").strip('"') == _md5_file(target):
+            matches = skip
+            if not matches:
+                try:
+                    info = s3.head_object(Bucket=bucket, Key=key)
+                    matches = _matches_etag(target, info.get("ETag", ""))
+                except botocore.exceptions.ClientError:
+                    # Ignore errors - the download will report them
+                    pass
+            if matches:
+                if callback:
+                    callback(key_sizes.get(key, 0))
                 return
         # Ensure directory for key exists
         key_dir = target.parent
