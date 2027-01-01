@@ -604,6 +604,14 @@ Or for the common case of setting a policy to allow GET access to all buckets:
 s3-credentials set-bucket-policy my-bucket --allow-all-get
 ```
 
+## set-private-policy
+
+The `set-private-policy` command makes an existing bucket private:
+```bash
+s3-credentials set-private-policy my-bucket
+```
+This deletes the bucket policy, if there is one, and turns on every option in the public access block configuration.
+
 ## get-public-access-block
 
 The `get-public-access-block` command displays the current public access block configuration for a bucket:
