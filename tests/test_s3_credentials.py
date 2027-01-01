@@ -1,3 +1,4 @@
+import boto3
 import botocore
 from click.testing import CliRunner
 import s3_credentials
@@ -1293,3 +1294,20 @@ def test_create_resource_tags(moto_s3):
         {"Key": "project", "Value": "test"},
         {"Key": "owner", "Value": "me"},
     ]
+    user_tags = boto3.client("iam").list_user_tags(UserName="tagged-user")["Tags"]
+    assert user_tags == [
+        {"Key": "project", "Value": "test"},
+        {"Key": "owner", "Value": "me"},
+    ]
+
+
+def test_create_resource_tags_dry_run():
+    runner = CliRunner()
+    result = runner.invoke(
+        cli,
+        ["create", "my-bucket", "-c", "--dry-run", "--tag", "project=test"],
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 0, result.output
+    assert "... then add tags: project=test" in result.output
+    assert "with tags: project=test" in result.output

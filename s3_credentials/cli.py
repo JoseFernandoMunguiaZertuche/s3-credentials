@@ -421,6 +421,8 @@ def create(
                         click.echo(
                             "... then configure index.html and error.html website settings"
                         )
+                    if tags:
+                        click.echo("... then add tags: {}".format(", ".join(tags)))
                 else:
                     s3.create_bucket(Bucket=bucket, **kwargs)
                     info = "Created bucket: {}".format(bucket)
@@ -542,9 +544,13 @@ def create(
                         "arn:aws:iam::aws:policy/AmazonS3FullAccess"
                     )
             kwargs["PermissionsBoundary"] = user_permissions_boundary
+        if parsed_tags:
+            kwargs["Tags"] = parsed_tags
         info = " user: '{}'".format(username)
         if user_permissions_boundary != "none":
             info += " with permissions boundary: '{}'".format(user_permissions_boundary)
+        if tags:
+            info += " with tags: {}".format(", ".join(tags))
         if dry_run:
             click.echo("Would create{}".format(info))
         else:
@@ -585,9 +591,6 @@ def create(
                 UserName=username,
             )
             log("Attached policy {} to user {}".format(policy_name, username))
-        if parsed_tags:
-            iam.tag_user(UserName=username, Tags=parsed_tags)
-            log("Tagged user")
 
     # Retrieve and print out the credentials
     if dry_run:
