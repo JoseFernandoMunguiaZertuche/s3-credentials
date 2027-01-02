@@ -433,6 +433,7 @@ Use `--skip` to leave out files that already exist in the bucket, or `--skip-has
 ```bash
 s3-credentials put-objects my-bucket my-directory --skip-hash
 ```
+Both options need credentials that can read from the bucket. Without that permission the command stops with an error instead of overwriting files.
 
 ## delete-objects
 

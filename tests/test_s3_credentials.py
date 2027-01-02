@@ -1391,3 +1391,19 @@ def test_skip_hash_with_files_uploaded_in_parts(moto_s3):
         path.write_bytes(b"changed")
         assert runner.invoke(cli, get, catch_exceptions=False).exit_code == 0
         assert path.stat().st_size == uploaded["ContentLength"]
+
+
+@pytest.mark.parametrize("option", ("--skip", "--skip-hash"))
+def test_put_objects_skip_does_not_overwrite_if_check_fails(mocker, option):
+    s3 = Mock()
+    s3.head_object.side_effect = botocore.exceptions.ClientError(
+        {"Error": {"Code": "403", "Message": "Forbidden"}}, "HeadObject"
+    )
+    mocker.patch("s3_credentials.cli.make_client", return_value=s3)
+    runner = CliRunner()
+    with runner.isolated_filesystem():
+        pathlib.Path("one.txt").write_text("one")
+        result = runner.invoke(cli, ["put-objects", "my-bucket", "one.txt", option])
+    assert result.exit_code == 1
+    assert "Could not check if one.txt exists" in result.output
+    s3.upload_file.assert_not_called()

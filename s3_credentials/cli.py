@@ -1129,7 +1129,13 @@ def put_objects(
         if skip or skip_hash:
             try:
                 info = s3.head_object(Bucket=bucket, Key=final_key)
-            except botocore.exceptions.ClientError:
+            except botocore.exceptions.ClientError as ex:
+                # Without permission to read objects S3 returns 403 here, even if
+                # the object exists - uploading could then overwrite it
+                if ex.response.get("Error", {}).get("Code") not in ("404", "NoSuchKey"):
+                    raise click.ClickException(
+                        "Could not check if {} exists: {}".format(final_key, ex)
+                    )
                 info = None
             if info is not None and (
                 skip or _matches_etag(path, info.get("ETag", ""))
